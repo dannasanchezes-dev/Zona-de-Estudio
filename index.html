@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zona de Estudio</title>
+    <link rel="stylesheet" href="css/estilos.css">
+    <link rel="stylesheet" href="css/estilos-2.css">
+    <link rel="stylesheet" href="css/estilos-3.css">
+</head>
+<body>
+
+    <aside class="barra-lateral">
+        <div class="logo">
+            <img id="logoZonaEstudio" src="imagenes/logo-zona-estudio-claro.png" alt="Zona de Estudio">
+        </div>
+
+        <nav class="menu">
+            <a href="#inicio" class="activo">
+                <svg viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5"></path><path d="M5 9v11h14V9"></path><path d="M9 20v-6h6v6"></path></svg>
+                <span>Inicio</span>
+            </a>
+            <a href="#materias">
+                <svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5z"></path><path d="M4 5.5v16"></path><path d="M8 7h8"></path><path d="M8 11h8"></path></svg>
+                <span>Materias</span>
+            </a>
+            <a href="#tareas">
+                <svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"></rect><path d="M8 8h8"></path><path d="M8 12h8"></path><path d="M8 16h5"></path></svg>
+                <span>Tareas</span>
+            </a>
+            <a href="#evaluaciones">
+                <svg viewBox="0 0 24 24"><path d="M8 4h12v16H4V4h4"></path><path d="M8 2h8v4H8z"></path><path d="m8 13 2 2 5-5"></path></svg>
+                <span>Notas</span>
+            </a>
+            <a href="#mininotas">
+                <svg viewBox="0 0 24 24"><path d="M5 4h14v16H5z"></path><path d="M8 8h8M8 12h8M8 16h5"></path></svg>
+                <span>Mini notas</span>
+            </a>
+            <a href="#generadorIA">
+                <svg viewBox="0 0 24 24"><path d="M12 3v3M12 18v3M3 12h3M18 12h3"></path><circle cx="12" cy="12" r="6"></circle><path d="m9.5 12 1.7 1.7 3.5-3.5"></path></svg>
+                <span>Crear evaluación</span>
+            </a>
+            <a href="#autoevaluacion">
+                <svg viewBox="0 0 24 24"><path d="M8 4h12v16H4V4h4"></path><path d="M8 2h8v4H8z"></path><path d="m8 13 2 2 5-5"></path></svg>
+                <span>Autoevaluación</span>
+            </a>
+            <a href="#classroom">
+                <svg viewBox="0 0 24 24"><path d="M4 5h16v14H4z"></path><path d="M8 9h8M8 13h5"></path></svg>
+                <span>Classroom</span>
+            </a>
+            <a href="#temporizador">
+                <svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"></circle><path d="M12 13V8"></path><path d="M12 13l3 2"></path><path d="M9 3h6"></path><path d="M12 3v2"></path></svg>
+                <span>Estudiar</span>
+            </a>
+        </nav>
+
+        <div class="barra-inferior">
+            <button class="boton-tema" onclick="cambiarTema()">
+                <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="M4.93 4.93l1.41 1.41"></path><path d="M17.66 17.66l1.41 1.41"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="M4.93 19.07l1.41-1.41"></path><path d="M17.66 6.34l1.41-1.41"></path></svg>
+                <span id="textoTema">Modo oscuro</span>
+            </button>
+        </div>
+    </aside>
+
+    <main class="contenido">
+        <header class="encabezado">
+            <div>
+                <span class="pequeno-titulo">PANEL PRINCIPAL</span>
+                <h1>Mi espacio de estudio</h1>
+                <button type="button" onclick="cerrarSesion()">Cerrar sesión</button>
+            </div>
+        </header>
+
+        <section id="inicio">
+            <div class="bienvenida">
+                <div>
+                    <span class="etiqueta">ZONA DE ESTUDIO</span>
+                    <h2>Organiza tu tiempo.<br>Enfócate en tus metas.</h2>
+                    <p>Lleva el control de tus materias, tareas y sesiones de estudio desde un solo lugar.</p>
+                </div>
+            </div>
+
+            <div class="resumen">
+                <div class="tarjeta">
+                    <div class="icono-tarjeta materias-icono">
+                        <svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5z"></path><path d="M4 5.5v16"></path></svg>
+                    </div>
+                    <div><span>Materias</span><strong id="cantidadMaterias">0</strong></div>
+                </div>
+                <div class="tarjeta">
+                    <div class="icono-tarjeta tareas-icono">
+                        <svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"></rect><path d="M8 8h8"></path><path d="M8 12h8"></path><path d="M8 16h5"></path></svg>
+                    </div>
+                    <div><span>Tareas pendientes</span><strong id="cantidadTareas">0</strong></div>
+                </div>
+                <div class="tarjeta">
+                    <div class="icono-tarjeta completadas-icono">
+                        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="m8 12 3 3 5-6"></path></svg>
+                    </div>
+                    <div><span>Completadas</span><strong id="cantidadCompletadas">0</strong></div>
+                </div>
+                <div class="tarjeta">
+                    <div class="icono-tarjeta materias-icono">
+                        <svg viewBox="0 0 24 24"><path d="M4 19V5"></path><path d="M4 19h16"></path><path d="m7 15 4-4 3 2 5-6"></path></svg>
+                    </div>
+                    <div><span>Promedio general</span><strong id="promedioGeneral">—</strong></div>
+                </div>
+            </div>
+        </section>
+
+<section class="mascotaZona">
+
+    <button
+        class="botonMascota"
+        id="botonZix"
+        onclick="interactuarZix()"
+        aria-label="Hablar con Zix">
+
+        <img
+            id="imagenZix"
+            src="imagenes/zix.png"
+            alt="Zix, mascota de Zona de Estudio"
+        >
+
+    </button>
+
+    <div class="dialogoZix">
+
+        <span class="nombreZix">Zix</span>
+
+        <p class="ayudaZix">Da un click para recibir un consejo.</p>
+        <p id="mensajeZix">
+            ¡Hola! Soy Zix. ¿Listo para estudiar?
+        </p>
+
+    </div>
+
+</section>
+
+        <section id="materias" class="seccion">
+            <div class="titulo-seccion"><div><span class="numero-seccion">01</span><h2>Materias</h2></div></div>
+            <div class="formulario">
+                <input type="text" id="nombreMateria" placeholder="Nombre de la materia">
+                <input type="text" id="profesorMateria" placeholder="Profesor">
+                <button onclick="agregarMateria()">+ Agregar</button>
+            </div>
+            <div id="listaMaterias" class="lista"></div>
+        </section>
+
+        <section id="tareas" class="seccion">
+            <div class="titulo-seccion"><div><span class="numero-seccion">02</span><h2>Tareas</h2></div></div>
+            <div class="formulario">
+                <input type="text" id="nombreTarea" placeholder="Nombre de la tarea">
+                <select id="materiaTarea"><option value="">Seleccionar materia</option></select>
+                <input type="date" id="fechaTarea">
+                <button onclick="agregarTarea()">+ Agregar</button>
+            </div>
+            <div id="listaTareas" class="lista"></div>
+        </section>
+
+        <section id="evaluaciones" class="seccion">
+            <div class="titulo-seccion"><div><span class="numero-seccion">03</span><h2>Evaluaciones y notas</h2></div></div>
+            <p class="descripcion-temporizador">Registra tus calificaciones y consulta tu promedio general.</p>
+            <div class="formulario formulario-notas">
+                <input type="text" id="nombreEvaluacion" placeholder="Nombre de la evaluación">
+                <select id="materiaEvaluacion"><option value="">Seleccionar materia</option></select>
+                <input type="number" id="notaEvaluacion" placeholder="Nota (0 a 5)" min="0" max="5" step="0.1">
+                <input type="number" id="porcentajeEvaluacion" placeholder="Porcentaje %" min="1" max="100" step="1">
+                <button onclick="agregarEvaluacion()">+ Registrar nota</button>
+            </div>
+            <div class="resumen-notas">
+                <div><span>Promedio general de materias</span><strong id="promedioNotas">—</strong></div>
+                <div><span>Evaluaciones registradas</span><strong id="porcentajeRegistrado">0</strong></div>
+            </div>
+            <div id="listaEvaluaciones" class="lista"></div>
+        </section>
+
+
+        <section id="mininotas" class="seccion">
+            <div class="titulo-seccion"><div><span class="numero-seccion">04</span><h2>Mini notas</h2></div></div>
+            <p class="descripcion-temporizador">Guarda ideas, recordatorios o apuntes rápidos para consultar cuando los necesites.</p>
+            <div class="notas-contenedor">
+                <div class="formulario-notas-rapidas">
+                    <input type="text" id="tituloMiniNota" placeholder="Título de la nota" maxlength="60">
+                    <textarea id="contenidoMiniNota" placeholder="Escribe aquí tu nota..." rows="4" maxlength="500"></textarea>
+                    <button type="button" onclick="agregarMiniNota()">+ Guardar nota</button>
+                </div>
+                <div id="listaMiniNotas" class="lista-mini-notas"></div>
+            </div>
+        </section>
+
+
+        <section id="generadorIA" class="seccion">
+            <div class="titulo-seccion"><div><span class="numero-seccion">05</span><h2>Preparar una evaluación</h2></div></div>
+            <p class="texto-seccion">Elige el tema, el nivel y la cantidad de preguntas para comenzar a practicar.</p>
+            <div class="panel-generador">
+                <div class="campos-generador">
+                    <label for="temaQuiz">Tema de estudio</label>
+                    <input id="temaQuiz" type="text" placeholder="Ej. Herencia en programación orientada a objetos">
+                    <div class="opciones-generador">
+                        <div>
+                            <label for="dificultadQuiz">Dificultad</label>
+                            <select id="dificultadQuiz">
+                                <option value="Básica">Básica</option>
+                                <option value="Intermedia" selected>Intermedia</option>
+                                <option value="Avanzada">Avanzada</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="cantidadQuiz">Cantidad de preguntas</label>
+                            <input id="cantidadQuiz" type="number" min="3" max="8" value="5">
+                        </div>
+                    </div>
+                    <button type="button" onclick="generarEvaluacion()">Crear preguntas</button>
+                </div>
+                <div id="zonaQuiz" class="zona-quiz">
+                    <p class="mensaje-vacio">Tu evaluación aparecerá aquí cuando la generes.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="autoevaluacion" class="seccion">
+            <div class="titulo-seccion"><div><span class="numero-seccion">06</span><h2>Autoevaluación de estudio</h2></div></div>
+            <p class="descripcion-temporizador">Responde estas preguntas para revisar cómo te fue en tu sesión de estudio.</p>
+            <div class="autoevaluacion">
+                <div class="pregunta-evaluacion">
+                    <label for="respuesta1">1. ¿Qué tanto entendiste el tema que estudiaste?</label>
+                    <select id="respuesta1"><option value="">Selecciona una respuesta</option><option value="1">1 - Nada</option><option value="2">2 - Poco</option><option value="3">3 - Más o menos</option><option value="4">4 - Casi todo</option><option value="5">5 - Todo</option></select>
+                </div>
+                <div class="pregunta-evaluacion">
+                    <label for="respuesta2">2. ¿Lograste cumplir tu objetivo?</label>
+                    <select id="respuesta2"><option value="">Selecciona una respuesta</option><option value="1">1 - No</option><option value="2">2 - Muy poco</option><option value="3">3 - Parcialmente</option><option value="4">4 - Casi por completo</option><option value="5">5 - Sí</option></select>
+                </div>
+                <div class="pregunta-evaluacion">
+                    <label for="respuesta3">3. ¿Qué tan concentrada estuviste?</label>
+                    <select id="respuesta3"><option value="">Selecciona una respuesta</option><option value="1">1 - Nada</option><option value="2">2 - Poco</option><option value="3">3 - Regular</option><option value="4">4 - Bien</option><option value="5">5 - Muy concentrada</option></select>
+                </div>
+                <button type="button" onclick="calificarAutoevaluacion()">Calcular resultado</button>
+                <div id="resultadoAutoevaluacion" class="resultado-autoevaluacion" aria-live="polite">Tu resultado aparecerá aquí.</div>
+            </div>
+        </section>
+
+        <section id="classroom" class="seccion"><div class="titulo-seccion"><div><span class="numero-seccion">08</span><h2>Google Classroom</h2></div></div><p class="texto-seccion">Conecta tu cuenta para consultar tus cursos y actividades.</p><div class="formulario"><button type="button" onclick="conectarClassroom()">Conectar Google Classroom</button><button type="button" class="boton-secundario" onclick="sincronizarClassroom()">Consultar cursos y actividades</button><button type="button" class="boton-secundario" onclick="desconectarClassroom()">Desconectar cuenta</button></div><p id="estadoClassroom" class="mensaje-vacio">Consultando conexión...</p><div id="listaClassroom" class="lista"></div></section>
+<section id="temporizador" class="seccion temporizador">
+            <div class="titulo-seccion"><div><span class="numero-seccion">07</span><h2>Sesión de estudio</h2></div></div>
+            <p class="descripcion-temporizador">Concéntrate durante 25 minutos y aprovecha tu sesión.</p>
+            <div class="reloj" id="reloj">25:00</div>
+            <div class="linea-temporizador"></div>
+            <div class="botones-temporizador">
+                <button onclick="iniciarTemporizador()" class="principal">Iniciar</button>
+                <button onclick="pausarTemporizador()">Pausar</button>
+                <button onclick="reiniciarTemporizador()">Reiniciar</button>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <span>Zona de Estudio</span>
+        <span>Organiza · Enfócate · Avanza</span>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
