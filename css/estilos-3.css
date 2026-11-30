@@ -1,0 +1,444 @@
+.boton-secundario {
+    background: var(--principal-suave);
+    color: var(--principal);
+}
+.pregunta-quiz {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 15px;
+    border: 1px solid var(--borde);
+    border-radius: 11px;
+}
+.pregunta-quiz label {
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.6;
+}
+.finalizar-quiz {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding-top: 8px;
+}
+.resultado-quiz {
+    line-height: 1.7;
+    font-size: 13px;
+}
+.resultado-quiz h3 {
+    margin-bottom: 8px;
+}
+.resultado-quiz p {
+    margin-top: 5px;
+}
+@media (max-width: 850px) {
+    .panel-generador {
+        grid-template-columns: 1fr;
+    }
+}
+@media (max-width: 600px) {
+    .seccion {
+        margin-top: 48px;
+    }
+    .titulo-seccion {
+        margin-bottom: 20px;
+    }
+    .mascotaZona {
+        margin: 24px 0 38px;
+        gap: 14px;
+    }
+    .panel-generador {
+        padding: 17px;
+    }
+    .opciones-generador {
+        grid-template-columns: 1fr;
+    }
+}
+@media print {
+    .barra-lateral, .encabezado, #inicio, .mascotaZona, footer,     #materias, #tareas, #evaluaciones, #mininotas, #autoevaluacion,     #temporizador, .campos-generador, .boton-secundario {
+        display: none !important;
+    }
+    .contenido {
+        margin: 0;
+        padding: 0;
+    }
+    .panel-generador {
+        display: block;
+        border: 0;
+        box-shadow: none;
+    }
+    .pregunta-quiz {
+        break-inside: avoid;
+    }
+}
+:root {
+    --sombra: 0 5px 18px rgba(39, 29, 70, 0.055);
+}
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 15px;
+    line-height: 1.55;
+    letter-spacing: 0.05px;
+}
+h1, h2, h3, .nombreZix {
+    font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+    letter-spacing: -0.35px;
+}
+.contenido {
+    padding-top: 4px;
+    padding-bottom: 86px;
+}
+.encabezado {
+    min-height: 112px;
+    height: auto;
+    padding: 22px 0;
+}
+.pequeno-titulo {
+    display: inline-block;
+    margin-bottom: 7px;
+    font-size: 10px;
+    letter-spacing: 1.8px;
+}
+.encabezado h1 {
+    margin: 0;
+    line-height: 1.3;
+    font-size: clamp(22px, 2vw, 27px);
+}
+.bienvenida {
+    min-height: 205px;
+    padding: 38px 42px;
+    border-radius: 15px;
+    box-shadow: none;
+    background: linear-gradient(110deg, var(--tarjeta) 0%, var(--principal-suave) 100%);
+}
+.bienvenida h2 {
+    margin: 15px 0 13px;
+    line-height: 1.28;
+    font-size: clamp(25px, 2.5vw, 33px);
+}
+.bienvenida p {
+    max-width: 570px;
+    line-height: 1.75;
+    font-size: 14px;
+}
+.resumen {
+    gap: 13px;
+    margin-top: 16px;
+}
+.tarjeta {
+    min-height: 92px;
+    padding: 17px 18px;
+    border-radius: 11px;
+    box-shadow: none;
+    gap: 13px;
+}
+.tarjeta span {
+    margin-bottom: 7px;
+    line-height: 1.4;
+}
+.tarjeta strong {
+    line-height: 1.2;
+    font-size: 24px;
+}
+.seccion {
+    margin-top: 74px;
+    scroll-margin-top: 25px;
+}
+.titulo-seccion {
+    margin-bottom: 23px;
+    padding-bottom: 13px;
+    border-bottom: 1px solid var(--borde);
+}
+.titulo-seccion > div {
+    gap: 15px;
+}
+.numero-seccion {
+    min-width: 28px;
+    font-size: 10px;
+}
+.titulo-seccion h2 {
+    font-size: 22px;
+    line-height: 1.35;
+    font-weight: 650;
+}
+.texto-seccion, .seccion > .descripcion-temporizador {
+    margin: -5px 0 24px;
+    font-size: 14px;
+    line-height: 1.75;
+    max-width: 760px;
+}
+.formulario {
+    align-items: center;
+    gap: 11px;
+    margin-top: 0;
+    margin-bottom: 22px;
+}
+input, select, textarea {
+    min-height: 45px;
+    border-radius: 8px;
+    font-size: 14px;
+    line-height: 1.5;
+}
+textarea {
+    min-height: 100px;
+}
+button {
+    min-height: 43px;
+    border-radius: 8px;
+    padding: 11px 17px;
+    font-size: 13px;
+    letter-spacing: 0.1px;
+}
+.elemento {
+    padding: 17px 19px;
+    border-radius: 9px;
+    box-shadow: none;
+}
+.elemento-info h3 {
+    margin: 0 0 7px;
+    font-size: 15px;
+    line-height: 1.45;
+}
+.elemento-info p {
+    margin-top: 4px;
+    font-size: 13px;
+    line-height: 1.6;
+}
+.mascotaZona {
+    margin: 32px 0 50px;
+    padding: 21px 25px;
+    gap: 23px;
+    border-radius: 13px;
+    box-shadow: none;
+}
+.botonMascota {
+    flex: 0 0 112px;
+    width: 112px;
+    height: 112px;
+    border-width: 2px;
+    box-shadow: 0 0 0 5px var(--principal-suave);
+}
+.dialogoZix {
+    gap: 7px;
+}
+.nombreZix {
+    font-size: 14px;
+    letter-spacing: 0.4px;
+    text-transform: none;
+}
+.dialogoZix .ayudaZix {
+    margin: 0 !important;
+    font-size: 13px !important;
+    line-height: 1.55;
+}
+.dialogoZix #mensajeZix {
+    font-size: 15px;
+    line-height: 1.65;
+}
+.notas-contenedor {
+    grid-template-columns: minmax(250px, 0.72fr) minmax(0, 1.5fr);
+    gap: 22px;
+}
+.formulario-notas-rapidas {
+    padding: 20px;
+    gap: 13px;
+    border-radius: 11px;
+    box-shadow: none;
+}
+.lista-mini-notas {
+    gap: 13px;
+}
+.tarjeta-mini-nota {
+    padding: 17px;
+    border-radius: 9px;
+    box-shadow: none;
+}
+.tarjeta-mini-nota h3 {
+    margin-bottom: 10px;
+    font-size: 15px;
+    line-height: 1.45;
+}
+.tarjeta-mini-nota p {
+    font-size: 13px;
+    line-height: 1.7;
+}
+.panel-generador {
+    grid-template-columns: minmax(250px, 0.78fr) minmax(0, 1.22fr);
+    gap: 27px;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: none;
+}
+.campos-generador {
+    gap: 13px;
+}
+.campos-generador label, .finalizar-quiz label {
+    margin: 0 0 1px;
+    font-size: 13px;
+    line-height: 1.5;
+}
+.opciones-generador {
+    gap: 13px;
+}
+.zona-quiz {
+    gap: 15px;
+    padding-left: 22px;
+    border-left: 1px solid var(--borde);
+}
+.encabezado-quiz {
+    padding-bottom: 17px;
+}
+.encabezado-quiz h3 {
+    margin: 7px 0 6px;
+    font-size: 19px;
+    line-height: 1.4;
+}
+.pregunta-quiz {
+    gap: 12px;
+    padding: 17px;
+    border-radius: 9px;
+    background: var(--fondo-secundario);
+}
+.pregunta-quiz label {
+    font-size: 14px;
+    line-height: 1.65;
+}
+.finalizar-quiz {
+    gap: 13px;
+    padding-top: 10px;
+}
+.autoevaluacion {
+    gap: 18px 20px;
+    padding: 23px;
+    border-radius: 11px;
+    box-shadow: none;
+}
+.pregunta-evaluacion {
+    gap: 10px;
+}
+.pregunta-evaluacion label {
+    font-size: 14px;
+    line-height: 1.6;
+}
+.resultado-autoevaluacion {
+    padding: 17px 19px;
+    line-height: 1.7;
+}
+.temporizador {
+    padding: 32px;
+    border-radius: 12px;
+    box-shadow: none;
+}
+.descripcion-temporizador {
+    margin-top: 0;
+    line-height: 1.7;
+}
+.reloj {
+    margin: 32px 0 27px;
+    line-height: 1.1;
+}
+footer {
+    padding-top: 24px;
+    padding-bottom: 24px;
+    line-height: 1.5;
+}
+@media (max-width: 850px) {
+    .panel-generador {
+        grid-template-columns: 1fr;
+    }
+    .zona-quiz {
+        padding: 20px 0 0;
+        border-left: 0;
+        border-top: 1px solid var(--borde);
+    }
+}
+@media (max-width: 700px) {
+    .contenido {
+        padding-top: 0;
+    }
+    .encabezado {
+        min-height: 91px;
+    }
+    .bienvenida {
+        padding: 27px 24px;
+    }
+    .seccion {
+        margin-top: 53px;
+    }
+    .titulo-seccion {
+        margin-bottom: 19px;
+        padding-bottom: 11px;
+    }
+    .titulo-seccion h2 {
+        font-size: 20px;
+    }
+    .mascotaZona {
+        margin: 25px 0 38px;
+        padding: 20px;
+    }
+    .panel-generador {
+        padding: 18px;
+    }
+    .zona-quiz {
+        padding-top: 18px;
+    }
+    .autoevaluacion {
+        padding: 18px;
+    }
+    .temporizador {
+        padding: 23px 18px;
+    }
+}
+@media (max-width: 600px) {
+    .resumen {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .tarjeta {
+        padding: 14px 12px;
+        gap: 9px;
+    }
+    .tarjeta strong {
+        font-size: 21px;
+    }
+    .tarjeta span {
+        font-size: 11px;
+    }
+    .mascotaZona {
+        flex-direction: row;
+        text-align: left;
+    }
+    .botonMascota {
+        flex-basis: 88px;
+        width: 88px;
+        height: 88px;
+    }
+    .dialogoZix #mensajeZix {
+        font-size: 13px;
+    }
+    .menu a {
+        padding: 9px 10px;
+    }
+}
+
+/* Actividades consultadas desde Google Classroom */
+.classroom-curso {
+    display: block;
+    margin-bottom: 16px;
+}
+.actividad-classroom {
+    margin-top: 14px;
+    padding: 13px 15px;
+    border: 1px solid var(--borde);
+    border-radius: 12px;
+}
+.actividad-classroom h4 {
+    margin: 0 0 7px;
+}
+.actividad-classroom p {
+    margin: 6px 0;
+    line-height: 1.5;
+}
+.actividad-classroom a {
+    display: inline-block;
+    margin-top: 7px;
+}

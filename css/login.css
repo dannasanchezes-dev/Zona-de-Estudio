@@ -1,0 +1,328 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+:root {
+    --fondo: #f7f8fc;
+    --tarjeta: #ffffff;
+    --texto: #171321;
+    --texto-secundario: #666176;
+    --borde: #dedbea;
+    --principal: #7048e8;
+    --principal-hover: #5f36d4;
+    --principal-suave: #eee9ff;
+    --sombra: 0 20px 60px rgba(49, 32, 91, 0.12);
+}
+body {
+    min-height: 100vh;
+    font-family:Inter,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
+    background: var(--fondo);
+    color: var(--texto);
+}
+.pantalla-login {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+}
+.lado-presentacion {
+    background:
+    linear-gradient(145deg,
+    #15112b 0%,
+    #24164c 55%,
+    #39216d 100%
+        );
+    padding: 55px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+    overflow: hidden;
+}
+.lado-presentacion::before {
+    content: "";
+    position: absolute;
+    width: 420px;
+    height: 420px;
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 50%;
+    right: -180px;
+    top: -120px;
+}
+.lado-presentacion::after {
+    content: "";
+    position: absolute;
+    width: 280px;
+    height: 280px;
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 50%;
+    left: -130px;
+    bottom: -100px;
+}
+.logo-login {
+    width: 470px;
+    background: #0d1028;
+    border-radius: 16px;
+    overflow: hidden;
+    position: relative;
+    z-index: 2;
+}
+.logo-login img {
+    width: 100%;
+    display: block;
+}
+.texto-presentacion {
+    max-width: 560px;
+    position: relative;
+    z-index: 2;
+}
+.texto-presentacion span {
+    font-size: 11px;
+    letter-spacing: 2px;
+    font-weight: 700;
+    color: #b9aaff;
+}
+.texto-presentacion h1 {
+    color: #ffffff;
+    font-size: clamp(38px, 4vw, 58px);
+    line-height: 1.08;
+    letter-spacing: -2px;
+    margin: 20px 0;
+}
+.texto-presentacion h1 strong {
+    display: block;
+    color: #b39cff;
+    font-weight: 650;
+}
+.texto-presentacion p {
+    color: #d1cce2;
+    font-size: 15px;
+    line-height: 1.7;
+    max-width: 470px;
+}
+.lado-formulario {
+    background: var(--fondo);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px;
+}
+.contenedor-login {
+    width: 100%;
+    max-width: 430px;
+}
+.encabezado-login {
+    margin-bottom: 30px;
+}
+.pequeno-titulo {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.8px;
+    color: var(--principal);
+}
+.encabezado-login h2 {
+    font-size: 32px;
+    letter-spacing: -0.8px;
+    margin: 9px 0;
+}
+.encabezado-login p {
+    color: var(--texto-secundario);
+    font-size: 14px;
+}
+.campo {
+    margin-bottom: 20px;
+}
+.campo label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+.titulo-campo {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.titulo-campo a {
+    color: var(--principal);
+    font-size: 12px;
+    text-decoration: none;
+}
+.titulo-campo a:hover {
+    text-decoration: underline;
+}
+.campo input {
+    width: 100%;
+    height: 48px;
+    background: var(--tarjeta);
+    border: 1px solid var(--borde);
+    border-radius: 10px;
+    padding: 0 14px;
+    color: var(--texto);
+    font-size: 13px;
+    outline: none;
+    transition: 0.2s;
+}
+.campo input::placeholder {
+    color: #9994a8;
+}
+.campo input:focus {
+    border-color: var(--principal);
+    box-shadow:0 0 0 3px var(--principal-suave);
+}
+.campo-contrasena {
+    position: relative;
+}
+.campo-contrasena input {
+    padding-right: 48px;
+}
+.campo-contrasena button {
+    position: absolute;
+    right: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    background: transparent;
+    color: var(--texto-secundario);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.campo-contrasena button:hover {
+    background: var(--principal-suave);
+    color: var(--principal);
+    transform: translateY(-50%);
+}
+.campo-contrasena svg {
+    width: 18px;
+    height: 18px;
+}
+.mensaje-login {
+    min-height: 18px;
+    color: #d9365f;
+    font-size: 12px;
+    margin-bottom: 8px;
+}
+.boton-login {
+    width: 100%;
+    height: 48px;
+    border: none;
+    border-radius: 10px;
+    background: var(--principal);
+    color: white;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+}
+.boton-login:hover {
+    background: var(--principal-hover);
+    transform: translateY(-1px);
+}
+.separador {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 25px 0;
+    color: var(--texto-secundario);
+    font-size: 11px;
+}
+.separador::before,
+.separador::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: var(--borde);
+}
+.separador span {
+    padding: 0 4px;
+}
+.boton-demo {
+    width: 100%;
+    height: 46px;
+    background: transparent;
+    color: var(--texto);
+    border: 1px solid var(--borde);
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+}
+.boton-demo:hover {
+    background: var(--tarjeta);
+    border-color: var(--principal);
+    color: var(--principal);
+    transform: none;
+}
+.registro {
+    text-align: center;
+    margin-top: 25px;
+    font-size: 13px;
+    color: var(--texto-secundario);
+}
+.registro a {
+    color: var(--principal);
+    font-weight: 600;
+    text-decoration: none;
+}
+.registro a:hover {
+    text-decoration: underline;
+}
+.aviso {
+    text-align: center;
+    color: var(--texto-secundario);
+    font-size: 10px;
+    line-height: 1.5;
+    margin-top: 35px;
+}
+@media (max-width: 900px) {
+    .pantalla-login {
+        grid-template-columns: 1fr;
+    }
+    .lado-presentacion {
+        min-height: 300px;
+        padding: 35px;
+    }
+    .texto-presentacion h1 {
+        font-size: 38px;
+    }
+    .texto-presentacion p {
+        font-size: 13px;
+    }
+    .lado-formulario {
+        padding: 45px 25px;
+    }
+}
+@media (max-width: 600px) {
+    .lado-presentacion {
+        min-height: 230px;
+        padding: 25px;
+    }
+    .logo-login {
+        width: 160px;
+    }
+    .texto-presentacion {
+        margin-top: 35px;
+    }
+    .texto-presentacion h1 {
+        font-size: 29px;
+        letter-spacing: -1px;
+        margin: 10px 0;
+    }
+    .texto-presentacion p {
+        display: none;
+    }
+    .lado-formulario {
+        padding: 35px 20px;
+    }
+    .encabezado-login h2 {
+        font-size: 28px;
+    }
+}

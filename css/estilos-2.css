@@ -1,0 +1,457 @@
+@media (max-width: 600px) {
+    :root {
+        --barra: 0px;
+    }
+    .barra-lateral {
+        width: 100%;
+        height: auto;
+        position: fixed;
+        top: auto;
+        bottom: 0;
+        border-right: none;
+        border-top: 1px solid var(--borde);
+        padding: 8px;
+        flex-direction: row;
+        justify-content: center;
+    }
+    .logo,     .barra-inferior {
+        display: none;
+    }
+    .menu {
+        flex-direction: row;
+        width: 100%;
+        justify-content: space-around;
+    }
+    .menu a {
+        padding: 10px 15px;
+    }
+    .contenido {
+        margin-left: 0;
+        padding: 0 18px 90px;
+    }
+    .encabezado {
+        height: 85px;
+    }
+    .encabezado h1 {
+        font-size: 20px;
+    }
+    .bienvenida h2 {
+        font-size: 25px;
+    }
+    .formulario {
+        flex-direction: column;
+    }
+    .elemento {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    .botones-temporizador {
+        flex-direction: column;
+    }
+    .botones-temporizador button {
+        width: 100%;
+    }
+    footer {
+        display: none;
+    }
+}
+.mascotaZona {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin: 25px 0;
+    padding: 20px 25px;
+    background: var(--tarjeta);
+    border: 1px solid var(--borde);
+    border-radius: 20px;
+    box-shadow: var(--sombra);
+}
+.botonMascota {
+    width: 120px;
+    height: 120px;
+    padding: 0;
+    border: 3px solid var(--principal-suave);
+    border-radius: 50%;
+    background: var(--fondo-secundario);
+    overflow: hidden;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.2s ease;
+}
+.botonMascota img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    padding: 4px;
+    border-radius: 50%;
+    transition: transform 0.2s ease;
+}
+.botonMascota:hover {
+    transform: translateY(-5px);
+}
+.botonMascota:active {
+    transform: scale(0.92);
+}
+.zixHabla {
+    animation: zixSalto 0.5s ease;
+}
+@keyframes zixSalto {
+    0% {
+        transform: translateY(0);
+    }
+    40% {
+        transform: translateY(-12px);
+    }
+    70% {
+        transform: translateY(3px);
+    }
+    100% {
+        transform: translateY(0);
+    }
+}
+.nombreZix {
+    display: block;
+    margin-bottom: 5px;
+    color: var(--principal);
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+.dialogoZix p {
+    margin: 0;
+    color: var(--texto);
+    font-size: 16px;
+    line-height: 1.5;
+}
+@media (max-width: 700px) {
+    .mascotaZona {
+        flex-direction: column;
+        text-align: center;
+    }
+    .botonMascota {
+        width: 110px;
+        height: 110px;
+    }
+    .botonMascota img {
+        width: 105px;
+        height: 105px;
+    }
+}
+.formulario-notas {
+    flex-wrap: wrap;
+}
+.formulario-notas input, .formulario-notas select {
+    min-width: 145px;
+    flex: 1;
+}
+.resumen-notas {
+    display: flex;
+    gap: 14px;
+    margin: 18px 0;
+    flex-wrap: wrap;
+}
+.resumen-notas > div {
+    background: var(--tarjeta);
+    border: 1px solid var(--borde);
+    border-radius: 12px;
+    padding: 15px 20px;
+    min-width: 180px;
+}
+.resumen-notas span {
+    display: block;
+    color: var(--texto-secundario);
+    font-size: 12px;
+    margin-bottom: 5px;
+}
+.resumen-notas strong {
+    color: var(--principal);
+    font-size: 23px;
+}
+.mensaje-vacio {
+    color: var(--texto-secundario);
+    padding: 15px 0;
+}
+@media (max-width: 600px) {
+    .formulario-notas input,     .formulario-notas select,     .formulario-notas button {
+        width: 100%;
+    }
+}
+.notas-contenedor {
+    display: grid;
+    grid-template-columns: minmax(240px, 0.8fr) minmax(0, 1.4fr);
+    gap: 18px;
+    align-items: start;
+}
+.formulario-notas-rapidas {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    background: var(--tarjeta);
+    border: 1px solid var(--borde);
+    border-radius: 14px;
+    padding: 18px;
+    box-shadow: var(--sombra);
+}
+.formulario-notas-rapidas input, .formulario-notas-rapidas textarea, .pregunta-evaluacion select {
+    width: 100%;
+    background: var(--fondo);
+    color: var(--texto);
+    border: 1px solid var(--borde);
+    border-radius: 9px;
+    padding: 12px 14px;
+    font: inherit;
+    font-size: 13px;
+    resize: vertical;
+}
+.formulario-notas-rapidas textarea:focus, .formulario-notas-rapidas input:focus, .pregunta-evaluacion select:focus {
+    outline: none;
+    border-color: var(--principal);
+    box-shadow: 0 0 0 3px var(--principal-suave);
+}
+.lista-mini-notas {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+.tarjeta-mini-nota {
+    background: var(--tarjeta);
+    border: 1px solid var(--borde);
+    border-left: 4px solid var(--principal);
+    border-radius: 12px;
+    padding: 15px;
+    min-width: 0;
+    box-shadow: var(--sombra);
+}
+.tarjeta-mini-nota h3 {
+    font-size: 14px;
+    margin-bottom: 8px;
+    overflow-wrap: anywhere;
+}
+.tarjeta-mini-nota p {
+    color: var(--texto-secundario);
+    font-size: 13px;
+    line-height: 1.5;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+.tarjeta-mini-nota .fecha-nota {
+    display: block;
+    margin-top: 12px;
+    font-size: 10px;
+    color: var(--texto-secundario);
+}
+.tarjeta-mini-nota button {
+    margin-top: 12px;
+    padding: 7px 10px;
+    font-size: 11px;
+    background: transparent;
+    color: var(--rojo);
+    border: 1px solid var(--borde);
+}
+.mensaje-vacio-notas {
+    color: var(--texto-secundario);
+    font-size: 13px;
+    background: var(--tarjeta);
+    border: 1px dashed var(--borde);
+    border-radius: 12px;
+    padding: 20px;
+    grid-column: 1 / -1;
+}
+.ayudaZix {
+    color: var(--principal) !important;
+    font-size: 12px !important;
+    font-weight: 650;
+    margin-bottom: 5px !important;
+}
+.autoevaluacion {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    background: var(--tarjeta);
+    border: 1px solid var(--borde);
+    border-radius: 15px;
+    padding: 20px;
+    box-shadow: var(--sombra);
+}
+.pregunta-evaluacion {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+.pregunta-evaluacion label {
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.4;
+}
+.autoevaluacion > button, .resultado-autoevaluacion {
+    grid-column: 1 / -1;
+}
+.resultado-autoevaluacion {
+    background: var(--principal-suave);
+    color: var(--texto);
+    border-radius: 10px;
+    padding: 14px;
+    font-size: 13px;
+    line-height: 1.5;
+}
+@media (max-width: 900px) {
+    .resumen {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+@media (max-width: 700px) {
+    .notas-contenedor {
+        grid-template-columns: 1fr;
+    }
+    .lista-mini-notas {
+        grid-template-columns: 1fr;
+    }
+    .autoevaluacion {
+        grid-template-columns: 1fr;
+    }
+    .autoevaluacion > button,     .resultado-autoevaluacion {
+        grid-column: 1;
+    }
+}
+.seccion {
+    margin-top: 68px;
+    scroll-margin-top: 24px;
+}
+.titulo-seccion {
+    margin-bottom: 25px;
+}
+.titulo-seccion h2 {
+    line-height: 1.35;
+}
+.texto-seccion, .seccion > .descripcion-temporizador {
+    display: block;
+    margin: -8px 0 22px;
+    line-height: 1.7;
+    color: var(--texto-secundario);
+    font-size: 14px;
+}
+.formulario {
+    gap: 12px;
+    margin-top: 22px;
+    margin-bottom: 22px;
+}
+.lista {
+    gap: 12px;
+}
+.elemento-info h3 {
+    line-height: 1.45;
+    margin-bottom: 8px;
+}
+.elemento-info p {
+    line-height: 1.6;
+    margin-top: 5px;
+}
+.mascotaZona {
+    margin: 30px 0 48px;
+    gap: 24px;
+}
+.dialogoZix {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+.nombreZix {
+    margin-bottom: 0;
+}
+.dialogoZix .ayudaZix {
+    color: var(--texto-secundario);
+    font-size: 13px;
+    line-height: 1.5;
+}
+.dialogoZix #mensajeZix {
+    line-height: 1.65;
+}
+textarea {
+    width: 100%;
+    min-width: 0;
+    resize: vertical;
+    font-family: inherit;
+    background: var(--tarjeta);
+    color: var(--texto);
+    border: 1px solid var(--borde);
+    border-radius: 10px;
+    padding: 13px 14px;
+    font-size: 13px;
+    line-height: 1.6;
+}
+textarea:focus {
+    outline: none;
+    border-color: var(--principal);
+    box-shadow: 0 0 0 3px var(--principal-suave);
+}
+.notas-contenedor {
+    gap: 20px;
+}
+.panel-generador {
+    display: grid;
+    grid-template-columns: minmax(230px, 0.8fr) minmax(0, 1.2fr);
+    gap: 24px;
+    align-items: start;
+    background: var(--tarjeta);
+    border: 1px solid var(--borde);
+    border-radius: 16px;
+    padding: 24px;
+    box-shadow: var(--sombra);
+}
+.campos-generador {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+.campos-generador label, .finalizar-quiz label {
+    color: var(--texto);
+    font-size: 13px;
+    font-weight: 650;
+    margin-bottom: 2px;
+}
+.campos-generador input, .campos-generador select, .finalizar-quiz select {
+    width: 100%;
+    min-height: 44px;
+}
+.opciones-generador {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+.opciones-generador > div {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+.nota-generador {
+    color: var(--texto-secundario);
+    font-size: 11px;
+    line-height: 1.6;
+    margin-top: 3px;
+}
+.zona-quiz {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+.encabezado-quiz {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--borde);
+}
+.encabezado-quiz h3 {
+    font-size: 18px;
+    line-height: 1.4;
+    margin: 8px 0 5px;
+}
+.encabezado-quiz p {
+    color: var(--texto-secundario);
+    font-size: 12px;
+}
